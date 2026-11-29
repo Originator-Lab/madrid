@@ -811,7 +811,7 @@
         </div>
         <div class="chart-wrap">
           <div class="chart-legend" id="chartLegend">
-            <span><span class="legend-dot" style="background:#23429A;"></span>Originator v13.3</span>
+            <span><span class="legend-dot" style="background:#23429A;"></span>Originator v13.4</span>
           </div>
           <div id="chartContainer"></div>
         </div>
@@ -1098,6 +1098,39 @@
         stakeRub: 592,
         result: "win",
         delta: 562
+      },
+      {
+        day: 8,
+        date: "29.11",
+        league: "АПЛ",
+        match: "Фулхэм — Борнмут (1:2)",
+        pick: "ИТ2 Б (1.5) · 2.16",
+        stakePct: 3,
+        stakeRub: 669,
+        result: "win",
+        delta: 776
+      },
+      {
+        day: 8,
+        date: "29.11",
+        league: "Бундеслига",
+        match: "Фрайбург — РБ Лейпциг (2:2)",
+        pick: "Ф2 (-0.25) · 2.05 · полпроигрыша",
+        stakePct: 6,
+        stakeRub: 1338,
+        result: "loss",
+        delta: -669
+      },
+      {
+        day: 8,
+        date: "29.11",
+        league: "АПЛ",
+        match: "Арсенал — Манчестер Сити (2:2)",
+        pick: "ИТ1 М (1.5) · 1.89",
+        stakePct: 3,
+        stakeRub: 669,
+        result: "loss",
+        delta: -669
       }
     ];
 
@@ -1217,9 +1250,9 @@
       const container = document.getElementById("chartContainer");
       const legend = document.getElementById("chartLegend");
       legend.innerHTML = chartMode === "duel"
-        ? `<span><span class="legend-dot" style="background:#23429A;"></span>Originator v13.3 (${fmtRub(state.bank)})</span>
+        ? `<span><span class="legend-dot" style="background:#23429A;"></span>Originator v13.4 (${fmtRub(state.bank)})</span>
            <span><span class="legend-dot" style="background:#9CA3AF;"></span>ChatGPT (${fmtRub(state.gptBank)})</span>`
-        : `<span><span class="legend-dot" style="background:#23429A;"></span>Originator v13.3 (${fmtRub(state.bank)})</span>`;
+        : `<span><span class="legend-dot" style="background:#23429A;"></span>Originator v13.4 (${fmtRub(state.bank)})</span>`;
 
       const w = 360, h = 136, padL = 8, padR = 8, padT = 14, padB = 22;
       const seriesA = state.modelSeries.length === 1 ? [state.modelSeries[0], state.modelSeries[0]] : state.modelSeries;
