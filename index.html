@@ -205,9 +205,10 @@
 
     .bank-top {
       display: flex;
-      align-items: flex-start;
+      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 14px;
     }
 
@@ -215,38 +216,42 @@
       display: flex;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px 8px;
+      min-width: 0;
     }
 
     .bank-value {
       font-family: "Oswald", -apple-system, sans-serif;
-      font-size: clamp(38px, 10.5vw, 44px);
+      font-size: clamp(26px, 7.5vw, 34px);
       font-weight: 700;
-      line-height: 1;
+      line-height: 1.05;
       color: var(--text);
       letter-spacing: -0.01em;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .bank-goal {
-      font-size: 15px;
+      font-size: clamp(13px, 3.6vw, 15px);
       font-weight: 500;
       color: var(--text-3);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: var(--card-muted);
       color: var(--text-2);
-      font-size: 12px;
+      font-size: clamp(11px, 3.2vw, 13px);
       font-weight: 600;
       white-space: nowrap;
-      flex-shrink: 0;
+      max-width: 100%;
+      box-sizing: border-box;
     }
 
     .status-pill.pos {
@@ -278,20 +283,24 @@
 
     .progress-meta {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      font-size: 12.5px;
+      gap: 4px 10px;
+      font-size: clamp(11.5px, 3.2vw, 12.5px);
       margin-bottom: 18px;
     }
 
     .progress-pct {
       font-weight: 700;
       color: var(--navy-accent);
+      white-space: nowrap;
     }
 
     .progress-next {
       color: var(--text-3);
       font-weight: 500;
+      white-space: nowrap;
     }
 
     /* ==================== POLL ==================== */
@@ -548,22 +557,33 @@
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      gap: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     .kpi-item {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 9px 6px;
+      padding: 10px 8px;
       text-align: center;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .kpi-val {
-      font-size: 14px;
+      font-size: clamp(13px, 3.8vw, 15px);
       font-weight: 700;
       color: var(--text);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .kpi-val.pos { color: var(--green); }
@@ -1618,13 +1638,50 @@
         stakeRub: 643,
         result: "loss",
         delta: -643
+      },
+      {
+        day: 23,
+        date: "26.12",
+        league: "АПЛ",
+        match: "Астон Вилла — Лидс Юнайтед (2:0)",
+        pick: "Лидс Юнайтед (+0.25) · 1.97 · закр. 2.00 · CLV -1.50%",
+        stakePct: 3,
+        stakeRub: 648,
+        result: "loss",
+        delta: -648,
+        closeOdds: 2.00,
+        clvPct: -1.50
+      },
+      {
+        day: 23,
+        date: "26.12",
+        league: "АПЛ",
+        match: "Тоттенхэм Хотспур — Борнмут (1:0)",
+        pick: "Тоттенхэм (-0.25) · 1.94 · закр. 1.925 · CLV +0.78%",
+        stakePct: 3,
+        stakeRub: 648,
+        result: "win",
+        delta: 609,
+        closeOdds: 1.925,
+        clvPct: 0.78
+      },
+      {
+        day: 23,
+        date: "26.12",
+        league: "АПЛ",
+        match: "Фулхэм — Брайтон (0:4)",
+        pick: "Фулхэм ИТМ (1.0) · 1.85",
+        stakePct: 3,
+        stakeRub: 648,
+        result: "win",
+        delta: 551
       }
     ];
 
     // ============================================================
     // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
     // ============================================================
-    const fmtRub = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
+    const fmtRub = (n) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0") + "\u00A0₽";
     const fmtSignedRub = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + fmtRub(Math.abs(n));
     const fmtK = (n) => Math.round(n / 1000) + "К ₽";
 
